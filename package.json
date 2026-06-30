@@ -1,0 +1,36 @@
+{
+  "name": "5thwall",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build && npm run verify:client-env",
+    "typecheck": "tsc -b --pretty",
+    "preview": "vite preview --host 127.0.0.1",
+    "generate:assets": "node scripts/generate-assets.mjs",
+    "verify:client-env": "node scripts/verify-client-env.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^2.10.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "dotenv": "^17.4.2",
+    "howler": "^2.2.4",
+    "lucide-react": "^1.22.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "three": "^0.185.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.13",
+    "@types/node": "^26.0.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "sharp": "^0.35.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.0"
+  }
+}

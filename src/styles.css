@@ -1,0 +1,172 @@
+:root {
+  color: #2f251d;
+  background: #9fb9a8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(250, 239, 203, 0.38), transparent 26%),
+    linear-gradient(180deg, #adc8bc 0%, #cdd7b5 52%, #9bb98f 100%);
+}
+
+.world-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.world-vignette {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 4vh, 42px);
+  width: min(520px, calc(100vw - 48px));
+  transform: translateX(-50%) translateY(8px);
+  padding: 12px 16px;
+  border: 1px solid rgba(85, 57, 36, 0.28);
+  border-radius: 8px;
+  color: #332419;
+  background: rgba(255, 245, 216, 0.76);
+  box-shadow: 0 14px 48px rgba(53, 38, 25, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease;
+  backdrop-filter: blur(10px);
+}
+
+.world-vignette[data-visible="true"] {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.world-vignette__title {
+  display: block;
+  margin-bottom: 4px;
+  color: #694426;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.world-vignette__body {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.8vw, 1rem);
+  line-height: 1.45;
+}
+
+.hotspot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  width: var(--hotspot-width);
+  height: var(--hotspot-height);
+  left: var(--hotspot-left);
+  top: var(--hotspot-top);
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background:
+    radial-gradient(circle, rgba(255, 234, 162, 0.34) 0%, rgba(255, 234, 162, 0.14) 34%, transparent 70%);
+  cursor: pointer;
+  opacity: 0;
+  outline: none;
+  pointer-events: auto;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.hotspot::after {
+  position: absolute;
+  inset: 16%;
+  border: 1px solid rgba(255, 243, 185, 0.64);
+  border-radius: 50%;
+  content: "";
+  transform: scale(0.86);
+}
+
+.hotspot:hover,
+.hotspot:focus-visible,
+.hotspot[data-active="true"] {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.audio-toggle {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  top: max(16px, env(safe-area-inset-top));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(70, 50, 34, 0.22);
+  border-radius: 999px;
+  color: #3a2a20;
+  background: rgba(250, 241, 213, 0.62);
+  box-shadow: 0 10px 30px rgba(48, 36, 24, 0.16);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.audio-toggle:hover,
+.audio-toggle:focus-visible {
+  background: rgba(255, 246, 221, 0.82);
+  transform: translateY(-1px);
+}
+
+.audio-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 640px) {
+  .world-vignette {
+    bottom: 18px;
+    width: min(420px, calc(100vw - 28px));
+    padding: 10px 12px;
+  }
+
+  .audio-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}

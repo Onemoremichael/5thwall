@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <filter id="paper" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence baseFrequency="0.018 0.025" numOctaves="3" seed="16" type="fractalNoise"/>
+      <feColorMatrix values="0 0 0 0 0.54 0 0 0 0 0.47 0 0 0 0 0.33 0 0 0 .14 0"/>
+      <feBlend in2="SourceGraphic" mode="multiply"/>
+    </filter>
+    <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#b8d5cf" stop-opacity=".9"/>
+      <stop offset=".54" stop-color="#73b3bb" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#4a91a2" stop-opacity=".94"/>
+    </linearGradient>
+  </defs>
+  <path d="M390 322 C300 438 320 574 238 708 C162 832 150 976 66 1224 L708 1225 C692 1068 588 925 610 776 C634 612 528 496 544 326 C500 372 443 374 390 322z" fill="url(#water)" filter="url(#paper)" opacity=".92"/>
+  <path d="M14 1200 C108 1010 174 831 244 700 C324 548 308 450 386 320 C282 364 166 458 88 612 C18 752 -10 942 14 1200z" fill="#bed0a0" filter="url(#paper)" opacity=".82"/>
+  <path d="M662 1200 C624 1004 606 862 624 728 C640 606 568 510 548 330 C654 386 766 494 822 676 C884 876 842 1050 810 1200z" fill="#a6be8f" filter="url(#paper)" opacity=".86"/>
+  <g fill="none" stroke="#5f98a4" stroke-linecap="round" stroke-width="5" opacity=".58">
+    <path d="M345 510c38 17 82 14 129-8"/>
+    <path d="M274 676c64 25 146 14 216-28"/>
+    <path d="M232 874c86 18 192 10 306-24"/>
+    <path d="M156 1046c130 24 274 2 430-52"/>
+  </g>
+  <g fill="#536f44" stroke="#35452d" stroke-width="4" stroke-linecap="round" filter="url(#paper)">
+    <path d="M602 760c34-78 50-154 42-229"/>
+    <path d="M628 746c49-68 83-136 101-204"/>
+    <path d="M560 812c-18-92-9-177 28-255"/>
+    <path d="M196 700c10-86 40-164 92-235"/>
+    <path d="M154 804c-10-74 0-143 31-208"/>
+  </g>
+  <g fill="#5f7d45" stroke="#384a2d" stroke-width="3" filter="url(#paper)">
+    <ellipse cx="384" cy="760" rx="58" ry="19" transform="rotate(-8 384 760)"/>
+    <ellipse cx="476" cy="895" rx="62" ry="21" transform="rotate(10 476 895)"/>
+    <ellipse cx="276" cy="978" rx="50" ry="16" transform="rotate(-18 276 978)"/>
+    <ellipse cx="426" cy="1092" rx="58" ry="18" transform="rotate(16 426 1092)"/>
+  </g>
+  <g fill="#dfc656" stroke="#755c2b" stroke-width="3" filter="url(#paper)">
+    <path d="M320 940c18-6 34-4 48 8-18 9-34 6-48-8z"/>
+    <path d="M456 1012c21-9 39-8 55 5-21 11-39 9-55-5z"/>
+    <path d="M242 1102c19-9 36-8 49 3-18 12-34 11-49-3z"/>
+  </g>
+  <g fill="#7a4a38" stroke="#43302a" stroke-width="4" filter="url(#paper)">
+    <circle cx="648" cy="676" r="22"/>
+    <path d="M628 670c-26-16-34-39-22-69 22 16 31 38 22 69z"/>
+    <path d="M666 666c20-24 40-29 63-14-20 22-41 27-63 14z"/>
+  </g>
+</svg>
